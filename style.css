@@ -1,0 +1,373 @@
+/* Base */
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7f6;
+    scroll-behavior: smooth; /* Desplazamiento suave */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+h1, h2, h3, h4 {
+    color: #1a237e; /* Azul oscuro */
+    margin-bottom: 15px;
+}
+
+h2 { font-size: 2.5em; text-align: center; margin-bottom: 40px; }
+h3 { font-size: 2em; text-align: center; margin-bottom: 30px; }
+h4 { font-size: 1.5em; }
+
+a {
+    color: #007bff; /* Azul de enlace */
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #28a745; /* Verde para acciones */
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #218838;
+    text-decoration: none;
+}
+
+.bg-light { background-color: #e9ecef; padding: 60px 0; }
+.bg-dark { background-color: #1a237e; color: white; padding: 60px 0; }
+.bg-dark h3, .bg-dark p, .bg-dark strong { color: white; }
+
+/* Header */
+header {
+    background-color: #1a237e;
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    color: white;
+    font-size: 1.8em;
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 25px;
+}
+
+header nav ul li a {
+    color: white;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+header nav ul li a:hover {
+    color: #81c784; /* Verde claro */
+    text-decoration: none;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('hero-bg.png') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 500px;
+    opacity: 0; /* Para animación de fade-in */
+    animation: fadeIn 1s forwards;
+    animation-delay: 0.5s;
+}
+
+.hero h2 {
+    color: white;
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+}
+
+/* Sections General */
+section {
+    padding: 60px 0;
+}
+
+section:nth-of-type(odd) {
+    background-color: #ffffff;
+}
+
+section:nth-of-type(even) {
+    background-color: #f4f7f6;
+}
+
+/* Quienes Somos */
+.grid-2-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.valores ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    text-align: center;
+}
+.valores ul li {
+    background-color: #e3f2fd; /* Azul muy claro */
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-left: 4px solid #42a5f5; /* Azul medio */
+    transition: transform 0.3s ease;
+}
+.valores ul li:hover {
+    transform: translateX(5px);
+}
+
+/* Servicios (Ahora dentro de la sección #catalogo) */
+.grid-3-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* ESTILOS DE TARJETA DE SERVICIO CON IMAGEN DE FONDO */
+.service-cards .card {
+    background-size: cover; /* Ajusta la imagen al tamaño de la tarjeta */
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 250px; /* Le da altura para que se vea el fondo */
+    
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); /* Sombra más oscura para contraste */
+    padding: 30px;
+    text-align: center;
+    
+    /* Overlay para que el texto sea legible */
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Overlay para oscurecer la imagen y resaltar el texto */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55); /* Capa semi-transparente */
+    transition: background 0.3s ease;
+    z-index: 1;
+}
+
+.service-cards .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Contenido dentro de la tarjeta (títulos, párrafos) */
+.service-cards .card h4, .service-cards .card p {
+    color: white; /* Color blanco para el texto sobre el fondo oscuro */
+    position: relative;
+    z-index: 2; /* Asegura que el texto esté sobre el overlay */
+    margin-bottom: 10px;
+}
+
+/* ASIGNACIÓN DE IMÁGENES POR CLASE */
+.card.consultoria {
+    background-image: url('consultoria.png');
+}
+
+.card.pyme {
+    background-image: url('pyme.png');
+}
+
+.card.erp-crm {
+    background-image: url('implementacion.png'); 
+}
+
+.card.cyber {
+    background-image: url('cyber.png');
+}
+
+/* CORRECCIÓN FINAL: 'soporte tecnico.png' con espacio */
+.card.soporte {
+    background-image: url('soporte tecnico.png'); 
+}
+/* FIN DE ESTILOS DE TARJETA CON IMAGEN DE FONDO */
+
+/* Catálogo - Estilos de la nueva sección unificada */
+#catalogo {
+    text-align: center; /* Centrar el encabezado y el botón principal */
+}
+
+/* Estilo del botón principal de despliegue */
+#toggleServiciosBtn {
+    margin-top: 20px;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+    padding: 15px 30px;
+    background-color: #1a237e; /* Azul oscuro */
+}
+
+#toggleServiciosBtn:hover {
+    background-color: #3f51b5; /* Azul más claro al pasar el ratón */
+}
+
+/* Estilos para el contenedor desplegable */
+.servicios-desplegables {
+    /* Por defecto, está oculto y no ocupa espacio */
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.7s ease-in-out, opacity 0.5s ease;
+}
+
+/* Clase que se añade con JavaScript para MOSTRAR el contenido */
+.servicios-desplegables.mostrar {
+    /* Altura suficiente para mostrar el contenido */
+    max-height: 2000px; 
+    opacity: 1;
+    margin-top: 30px;
+}
+
+/* Estilos para el contenido de descarga dentro del desplegable */
+.descarga-catalogo {
+    padding: 40px 0 0 0;
+    text-align: center;
+}
+.descarga-catalogo p.mt-40 {
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+
+
+/* Contacto */
+#contacto form {
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#contacto form input[type="text"],
+#contacto form input[type="email"],
+#contacto form input[type="tel"],
+#contacto form textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    background-color: #fefefe;
+    color: #333;
+}
+
+#contacto form textarea {
+    resize: vertical;
+}
+
+#contacto .contact-info {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 1.1em;
+}
+
+/* Footer */
+footer {
+    background-color: #1a237e;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+/* Animaciones */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2.5em;
+    }
+
+    .grid-2-cols {
+        grid-template-columns: 1fr;
+    }
+    
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    header nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    header nav ul li {
+        margin: 0 10px 10px 10px;
+    }
+}
